@@ -71,7 +71,7 @@ TestNG (Test Next Generation) is a powerful testing framework inspired by JUnit 
    * Example package: `test`
    * Example class: `ClassOne`
 
-3. **Write a Test Method**:
+3. **Write a Test Method**: [Program](https://github.com/rohitkrbhardwaj09/TestNG_ByRSA/blob/main/src/test/java/com/testngdemo/Day1.java)
 
 ```java
 import org.testng.annotations.Test;
