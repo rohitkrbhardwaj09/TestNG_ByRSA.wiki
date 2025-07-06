@@ -141,6 +141,24 @@ public class Day1 {
 
 ---
 
+## Day2.java Example (Personal Loan Test):
+
+```java
+package com.testngdemo;
+
+import org.testng.annotations.Test;
+
+public class Day2 {
+
+    @Test
+    public void Demo3() {
+        System.out.println("Good");
+    }
+}
+```
+
+---
+
 ## Running Multiple Classes via testng.xml
 
 ### Creating a TestNG XML File:
@@ -177,7 +195,9 @@ public class Day1 {
 * **Classes**: List of Java classes to execute.
 * **Class**: Each test class with fully qualified name (package + class name).
 
-### Day3.java Example:
+---
+
+## Day3.java Example (Car Loan Module):
 
 ```java
 package com.testngdemo;
@@ -203,7 +223,9 @@ public class Day3 {
 }
 ```
 
-### Day4.java Example:
+---
+
+## Day4.java Example (Home Loan Module):
 
 ```java
 package com.testngdemo;
@@ -229,14 +251,21 @@ public class Day4 {
 }
 ```
 
-### Benefits of Using testng.xml:
+---
 
-* Execute all test classes with a single click.
-* Ideal for managing large test suites.
-* Group test classes into logical modules.
-* Modular control: Run one module while skipping others.
-* Comment/uncomment sections to control module execution.
+## Benefits of Using testng.xml:
+
+* **Modular Control**: Easily define, skip, or focus on specific modules.
+* **Scalability**: Handle large-scale test suites with 100s of classes.
+* **Maintainability**: Centralized configuration to manage all tests.
+* **Flexibility**:
+
+  * Include/exclude entire modules (like Car Loan, Home Loan).
+  * Add/remove classes from execution without modifying Java code.
+* **Execution Power**: Run entire suite or specific module with one click.
+
+> Example: If the client only wants to run "Car Loan" related tests, simply comment or remove other `<test>` blocks from the XML.
 
 ---
 
-**Next Step:** Learn how to **skip specific test methods** (not just entire classes or modules) during execution using TestNG annotations and XML configurations.
+**Next Step:** Learn how to **exclude specific test methods** (not just classes) using `@Test(enabled = false)`, `groups`, or `testng.xml` method-level filtering.
