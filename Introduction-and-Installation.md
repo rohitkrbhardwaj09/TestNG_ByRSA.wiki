@@ -155,10 +155,16 @@ public class Day1 {
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="Suite">
-  <test thread-count="5" name="Personal Loan Module">
+  <test thread-count="5" name="Personal Loan">
     <classes>
       <class name="com.testngdemo.Day1"/>
       <class name="com.testngdemo.Day2"/>
+      <class name="com.testngdemo.Day4"/>
+    </classes>
+  </test>
+  <test name="Car Loan">
+    <classes>
+      <class name="com.testngdemo.Day3"/>
     </classes>
   </test>
 </suite>
@@ -167,22 +173,58 @@ public class Day1 {
 ### Explanation:
 
 * **Suite**: Top-level tag for the entire test suite.
-* **Test**: Represents a module (e.g., Personal Loan).
+* **Test**: Represents a module (e.g., Personal Loan, Car Loan).
 * **Classes**: List of Java classes to execute.
 * **Class**: Each test class with fully qualified name (package + class name).
 
-### Day2.java Example:
+### Day3.java Example:
 
 ```java
 package com.testngdemo;
 
 import org.testng.annotations.Test;
 
-public class Day2 {
+public class Day3 {
 
     @Test
-    public void Demo3() {
-        System.out.println("Good");
+    public void WebLoginCarLoan() {
+        System.out.println("Web Login Car Loan");
+    }
+
+    @Test
+    public void MobileLoginCarLoan() {
+        System.out.println("Mobile Login Car Loan");
+    }
+
+    @Test
+    public void LoginAPICarLoan() {
+        System.out.println("Rest API Car Loan");
+    }
+}
+```
+
+### Day4.java Example:
+
+```java
+package com.testngdemo;
+
+import org.testng.annotations.Test;
+
+public class Day4 {
+
+    @Test
+    public void WebLoginHomeLoan() {
+        System.out.println("Web Login Home Loan");
+    }
+
+    @Test
+    public void MobileLoginHomeLoan() {
+        System.out.println("Mobile Login Home Loan");
+    }
+
+    @Test
+    public void LoginAPIHomeLoan() {
+        System.out.println("Rest API Home Loan");
     }
 }
 ```
@@ -191,11 +233,10 @@ public class Day2 {
 
 * Execute all test classes with a single click.
 * Ideal for managing large test suites.
-* Provides clear modular structure.
-* Easily scalable: just add new `<class>` entries.
+* Group test classes into logical modules.
+* Modular control: Run one module while skipping others.
+* Comment/uncomment sections to control module execution.
 
 ---
 
-**Next Step:** Explore how to **control test case execution** using XML file parameters, sequencing, and configurations.
-
-Stay tuned!
+**Next Step:** Learn how to **skip specific test methods** (not just entire classes or modules) during execution using TestNG annotations and XML configurations.
