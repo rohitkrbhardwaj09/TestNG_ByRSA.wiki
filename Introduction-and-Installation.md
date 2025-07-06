@@ -47,10 +47,64 @@ TestNG (Test Next Generation) is a powerful testing framework inspired by JUnit 
 
 ---
 
-Once TestNG is successfully installed, you can start creating a TestNG project and explore its features in depth. In the upcoming lessons, real-time examples will be used to demonstrate all the important features of TestNG.
+## Running Test Cases without Java Compiler (Using TestNG)
+
+### Traditional Java Execution:
+
+* Java programs typically require a `public static void main(String[] args)` method.
+* Without this method, Java applications won't compile or run.
+
+### TestNG Approach:
+
+* In TestNG, you **don’t need a main method** to execute tests.
+* Test methods are executed using the `@Test` annotation.
+* TestNG acts like a test runner that internally uses Java but simplifies test execution.
+
+### Steps to Run a TestNG Test Case:
+
+1. **Create a New Java Project**:
+
+   * Example: `TestNGTutorial`
+
+2. **Create a Package and Class**:
+
+   * Example package: `test`
+   * Example class: `ClassOne`
+
+3. **Write a Test Method**:
+
+```java
+import org.testng.annotations.Test;
+
+public class ClassOne {
+
+    @Test
+    public void demo() {
+        System.out.println("hello");
+    }
+}
+```
+
+4. **Add TestNG Library**:
+
+   * Hover over `@Test` annotation.
+   * Select **"Add TestNG library to build path"**.
+   * Import: `import org.testng.annotations.Test;`
+
+5. **Run the Test**:
+
+   * Right-click the class > `Run As` > `TestNG Test`
+   * Output will include:
+
+     * Test result summary
+     * Method name and pass/fail status
+
+### Advantages:
+
+* Clean and structured output.
+* No need for boilerplate `main` method.
+* Enables better integration with automation frameworks.
 
 ---
 
-**Next Step:** Create a project (e.g., `TestNGTutorial`) and begin hands-on learning with real-time implementation.
 
-Stay tuned for the next lecture!
