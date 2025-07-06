@@ -71,7 +71,7 @@ TestNG (Test Next Generation) is a powerful testing framework inspired by JUnit 
    * Example package: `test`
    * Example class: `ClassOne`
 
-3. **Write a Test Method**: [Program](https://github.com/rohitkrbhardwaj09/TestNG_ByRSA/blob/main/src/test/java/com/testngdemo/Day1.java)
+3. **Write a Test Method**:
 
 ```java
 import org.testng.annotations.Test;
@@ -107,4 +107,95 @@ public class ClassOne {
 
 ---
 
+## Multiple Test Cases in a Single Class
 
+### Key Concepts:
+
+* You can define **multiple `@Test` methods** in a single class.
+* Each method annotated with `@Test` is treated as a **separate test case**.
+* This avoids creating multiple Java classes for separate tests.
+
+### Example:
+
+```java
+package com.testngdemo;
+
+import org.testng.annotations.Test;
+
+public class Day1 {
+
+    @Test
+    public void Demo() {
+        System.out.println("Hello");
+    }
+
+    @Test
+    public void Demo2() {
+        System.out.println("Bye");
+    }
+}
+```
+
+* When executed, both methods will run as independent tests.
+* TestNG provides detailed result reporting (e.g., total run, passed, failed).
+
+---
+
+## Running Multiple Classes via testng.xml
+
+### Creating a TestNG XML File:
+
+1. **Right-click** on your project > `TestNG` > `Convert to TestNG`.
+2. Click **Next** and **Finish**.
+3. A file named `testng.xml` will be generated.
+
+### Sample `testng.xml` Structure:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Suite">
+  <test thread-count="5" name="Personal Loan Module">
+    <classes>
+      <class name="com.testngdemo.Day1"/>
+      <class name="com.testngdemo.Day2"/>
+    </classes>
+  </test>
+</suite>
+```
+
+### Explanation:
+
+* **Suite**: Top-level tag for the entire test suite.
+* **Test**: Represents a module (e.g., Personal Loan).
+* **Classes**: List of Java classes to execute.
+* **Class**: Each test class with fully qualified name (package + class name).
+
+### Day2.java Example:
+
+```java
+package com.testngdemo;
+
+import org.testng.annotations.Test;
+
+public class Day2 {
+
+    @Test
+    public void Demo3() {
+        System.out.println("Good");
+    }
+}
+```
+
+### Benefits of Using testng.xml:
+
+* Execute all test classes with a single click.
+* Ideal for managing large test suites.
+* Provides clear modular structure.
+* Easily scalable: just add new `<class>` entries.
+
+---
+
+**Next Step:** Explore how to **control test case execution** using XML file parameters, sequencing, and configurations.
+
+Stay tuned!
